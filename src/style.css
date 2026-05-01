@@ -1,0 +1,105 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --color-space-black: #0b0c10;
+  --color-space-navy: #1f2833;
+  --color-space-teal: #60a5fa;
+  --color-space-cyan: #1d4ed8;
+
+  --font-family-orbitron: Orbitron, monospace;
+  --font-family-inter: Inter, sans-serif;
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+  --animate-twinkle: twinkle 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-20px);
+  }
+}
+
+@keyframes glow {
+  0% {
+    box-shadow:
+      0 0 5px #1d4ed8,
+      0 0 10px #1d4ed8,
+      0 0 15px #1d4ed8;
+  }
+  100% {
+    box-shadow:
+      0 0 10px #1d4ed8,
+      0 0 20px #1d4ed8,
+      0 0 30px #1d4ed8;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "Inter", sans-serif;
+    background-color: #0b0c10;
+    color: #ffffff;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Orbitron", monospace;
+  }
+}
+
+@layer components {
+  .glassmorphism {
+    @apply bg-white/10 backdrop-blur-md border border-white/20;
+  }
+
+  .glow-effect {
+    @apply transition-all duration-300 hover:shadow-[0_0_20px_rgba(29,78,216,0.5)];
+  }
+
+  .space-gradient {
+    background: linear-gradient(135deg, #0b0c10 0%, #1f2833 50%, #45a29e 100%);
+  }
+
+  .starfield {
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #1d4ed8, transparent),
+      radial-gradient(2px 2px at 40px 70px, #60a5fa, transparent),
+      radial-gradient(1px 1px at 90px 40px, #1d4ed8, transparent),
+      radial-gradient(1px 1px at 130px 80px, #60a5fa, transparent),
+      radial-gradient(2px 2px at 160px 30px, #1d4ed8, transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: twinkle 4s ease-in-out infinite;
+  }
+}
