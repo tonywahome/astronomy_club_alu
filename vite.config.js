@@ -3,5 +3,5 @@ import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
-  base: "/astronomy_club_web/",
+  base: "/astronomy_club_alu/",
 });
